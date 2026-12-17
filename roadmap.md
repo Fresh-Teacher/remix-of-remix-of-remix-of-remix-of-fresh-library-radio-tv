@@ -7,6 +7,9 @@
 
 # Cloudflare file migration
 
+- [x] Switch saved music covers to the R2 music/artwork folder, preserving source fallback and known unsaved-image exceptions.
+- [x] Recheck all 193 currently unverified DjErycom R2 objects: register 186 non-empty audio copies (2,020 of 2,027 now confirmed); real artist cover loads from R2, 43 focused tests pass, build OK.
+- [ ] Upload or recover seven DjErycom copies still returning 404 (awaits available source files); retain external fallback meanwhile. Evidence: .lovable/audits/r2-followup-20261217/.
 - [ ] Independently verify complete storage inventory; owner-reported provider completion is not a full inventory audit.
 - [x] Use Cloudflare-only delivery for owner-approved complete document providers and Howwe; retain incomplete-batch fallbacks and individual verification for images.
 - [x] Route song downloads and Android document downloads to the selected stored copy.

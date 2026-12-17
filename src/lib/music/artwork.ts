@@ -1,8 +1,9 @@
 import { sha256 } from '@noble/hashes/sha2.js';
 import { bytesToHex, utf8ToBytes } from '@noble/hashes/utils.js';
+import { CLOUDFLARE_IMAGE_BASE } from '../cloudflare-media';
 
-// Pin the version containing the covers so removing local files cannot break links.
-const artworkBase = 'https://cdn.jsdelivr.net/gh/Fresh-Teacher/remix-of-uga-melody-market@90c71f5fff7e7ee759cc4c5dc357fadcf88229bf/public';
+// The music migration preserves the saved SHA-256 filenames under this prefix.
+const artworkBase = `${CLOUDFLARE_IMAGE_BASE}/music/artwork`;
 const radio = 'https://raw.githubusercontent.com/Fresh-Teacher/Fresh-Teacher-s-Radio/main/logo.png';
 // These eight catalogue images have no saved copy in the pinned version.
 const originalsOnly = new Set([
@@ -24,7 +25,7 @@ export function resolveArtwork(source: string): string {
   if (originalsOnly.has(source) || (!source.startsWith('https://cdn.howwe.ug/') && !source.startsWith('https://www.djerycom.ug/') && source !== radio)) return source;
   const cached = recent.get(source);
   if (cached) return cached;
-  const saved = `${artworkBase}/assets/artwork/${bytesToHex(sha256(utf8ToBytes(source))).slice(0, 24)}.webp`;
+  const saved = `${artworkBase}/${bytesToHex(sha256(utf8ToBytes(source))).slice(0, 24)}.webp`;
   if (recent.size >= cacheLimit) {
     const oldest = recent.keys().next().value;
     if (oldest !== undefined) recent.delete(oldest);
