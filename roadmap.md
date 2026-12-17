@@ -71,3 +71,10 @@
 
 - [x] Bring in movie autoplay with muted fallback, speed and quality menus, scrolling card-row arrows and widescreen lesson thumbnails.
 - [x] Point the sync workflow at Fresh-Teacher/garden-paths-atlas.
+
+
+# Imported Cloudflare upload workflows
+
+- [x] Copy the three manual workflows, standalone runner and manifests from fresh-teacher-hub; use current local songs and omit confirmed-dead document URLs.
+- [x] Validate all three workflows with actionlint; seven runner tests (including no-upload image and local-song runs) and 33 existing Cloudflare media tests passed; build OK.
+- [ ] Run actual transfers in GitHub (owner action; requires R2 repository secrets).

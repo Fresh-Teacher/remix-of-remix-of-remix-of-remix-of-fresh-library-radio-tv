@@ -1,0 +1,7 @@
+{
+  "section": "songs",
+  "about": "Active song catalog from this repository; excludes tracks removed by catalog cleanup",
+  "kind": "audio",
+  "keyPrefix": "tracks/",
+  "catalog": "public/data/music-catalog/artists"
+}

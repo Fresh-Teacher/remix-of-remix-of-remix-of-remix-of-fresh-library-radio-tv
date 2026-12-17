@@ -74,3 +74,6 @@ use the editor.
 - Lesson videos use the shared movie player with the same startup, slow-connection and failure states (EducationPlayer mirrors DetailPage), so YouTube lessons never need a separate player path.
 - Player notices (slow connection, failure) render above the in-page video frame, and cancel/failure call closePageDock so a stopped video never floats on its own page; movies, series, lessons and live TV share this.
 - The site is one installable app: a single manifest at /manifest.webmanifest with site-wide scope, linked from every section (src/lib/pwa-identity.ts); sections only theme the install UI and are reached through manifest shortcuts, because a section-scoped manifest drops users into the browser when they move between sections.
+
+## Cloudflare migration jobs
+- Keep `scripts/r2-migration` standalone and invoked only by manual GitHub workflows, with song sources from the current checked-in catalog and credentials from repository secrets; uploads must not import app runtime dependencies or revive pruned catalog entries.
