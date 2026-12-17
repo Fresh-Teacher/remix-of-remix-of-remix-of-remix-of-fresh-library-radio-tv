@@ -1,0 +1,9 @@
+{
+  "removedSongs": 3303,
+  "removedDocuments": 1,
+  "verifiedDjErycomSongs": 1783,
+  "verifiedExoticNotesDocuments": 4897,
+  "retainedForReview": 929,
+  "providerEvidence": "HTTP 403: Domain suspended or not configured; all 3303 stored song URLs returned 404, including 319 rate-limited URLs rechecked at lower concurrency.",
+  "policy": "No deletion on 429, 5xx or ambiguous origin responses. DjErycom remains individually verified, not globally whitelisted."
+}
